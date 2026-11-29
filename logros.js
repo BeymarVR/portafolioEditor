@@ -18,7 +18,14 @@
         const star = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.95 6.2 6.8.9-5 4.7 1.25 6.7L12 17.7l-6 3.3 1.25-6.7-5-4.7 6.8-.9L12 2.5Z"/></svg>';
         const initials = n => String(n || '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
-        const cards = T.items.map(function (t) {
+        const cards = T.items.map(function (t, i) {
+            // Captura de chat: solo imagen
+            if (t.shot) {
+                return '<article class="ts-card ts-shot" data-shot="' + esc(t.shot) + '" role="button" tabindex="0" aria-label="Ver captura en grande">' +
+                    '<img alt="' + esc(t.name ? 'Mensaje de ' + t.name : 'Mensaje de un cliente') + '" loading="lazy" src="' + esc(t.shot) + '" onerror="this.closest(\'.ts-card\').remove()">' +
+                    '</article>';
+            }
+            // Testimonio de texto
             return '<article class="ts-card">' +
                 '<div class="ts-stars">' + star + star + star + star + star + '</div>' +
                 '<p class="ts-text">“' + esc(t.text) + '”</p>' +
@@ -38,6 +45,23 @@
             '<div class="ts-wrap" aria-label="Testimonios de clientes"><div class="ts-track">' +
             group + group.replace('class="ts-group"', 'class="ts-group" aria-hidden="true"') +
             '</div></div></div>';
+        // Clic en una captura: se abre en grande
+        let viewer = document.getElementById('shot-viewer');
+        if (!viewer) {
+            viewer = document.createElement('div');
+            viewer.id = 'shot-viewer';
+            viewer.className = 'shot-viewer';
+            viewer.innerHTML = '<img alt="">';
+            document.body.appendChild(viewer);
+            viewer.addEventListener('click', function () { viewer.classList.remove('open'); });
+            window.addEventListener('keydown', function (e) { if (e.key === 'Escape') viewer.classList.remove('open'); });
+        }
+        root.addEventListener('click', function (e) {
+            const c = e.target.closest('.ts-shot');
+            if (!c) return;
+            viewer.querySelector('img').src = c.dataset.shot;
+            viewer.classList.add('open');
+        });
 
         const title = root.querySelector('.sec-title');
         const wrap = root.querySelector('.ts-wrap');
@@ -46,7 +70,7 @@
         // Velocidad constante: ~60 px por segundo, sin importar cuántos testimonios haya
         function speed() {
             const w = groups[0].scrollWidth;
-            if (w) groups.forEach(g => g.style.setProperty('--ts-dur', Math.max(25, w / 60) + 's'));
+            if (w) groups.forEach(g => g.style.setProperty('--ts-dur', Math.max(10, w / 100) + 's'));
         }
         speed();
 

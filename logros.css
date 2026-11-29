@@ -239,6 +239,54 @@
 
 @media (prefers-reduced-motion: reduce) {
     .ts-group {
-        animation-duration: 200s;
+        animation-duration: 150s;
     }
+}
+
+/* Captura de chat: solo imagen */
+.ts-card.ts-shot {
+    padding: 0;
+    width: auto;
+    height: clamp(220px, calc(300 * var(--u)), 340px);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #fff;
+    justify-content: flex-start;
+}
+
+.ts-shot img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    display: block;
+}
+
+/* Visor a pantalla completa */
+.shot-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(3, 5, 12, .92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    cursor: zoom-out;
+    transition: opacity .3s, visibility .3s;
+}
+
+.shot-viewer.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.shot-viewer img {
+    max-width: min(94vw, 560px);
+    max-height: 90vh;
+    border-radius: 14px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .6);
 }
