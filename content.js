@@ -38,7 +38,7 @@ const SECTIONS = [
    ========================================================================== */
 const INICIO = {
     badge: 'Disponible',          // déjalo '' para ocultarlo
-    title: ['Tus ideas y tu', 'Merecen ser vistas'],
+    title: ['Tus ideas y Tù', 'Merecen ser vistas'],
     subtitle: 'Creador de contenido y Editor de videos a tu servicio',
     btnWorks: 'Trabajos',
     worksTarget: 'youtube',                              // a qué sección lleva el botón
