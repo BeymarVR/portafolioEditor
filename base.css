@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BASE: variables, estructura, menú lateral, menú móvil y modal de video
+   BASE.CSS: variables, estructura, menú lateral, menú móvil y modal de video
    ========================================================================== */
 :root {
     --u: clamp(.7px, calc(100vw / 1440), 1.25px);
@@ -126,6 +126,12 @@ img {
 
 .screen-inner::-webkit-scrollbar {
     display: none;
+}
+
+.screen.off,
+.screen.off * {
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
 /* Marcador de sección pendiente */

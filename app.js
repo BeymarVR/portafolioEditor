@@ -90,26 +90,23 @@
             const n = s.i - pos;
             const a = Math.abs(n);
 
-            // Las secciones fuera del área visible permanecen ocultas
+            // Fuera del área visible: oculta toda la pantalla y sus hijos
             if (a >= 1) {
+                s.el.classList.add('off');
                 s.el.style.visibility = 'hidden';
                 s.el.style.opacity = '0';
                 s.vis = false;
                 return;
             }
 
-            // Mostrar únicamente las secciones necesarias
+            // Pantalla visible (o en transición)
+            s.el.classList.remove('off');
             s.el.style.visibility = 'visible';
             s.vis = true;
 
-            s.el.style.transform =
-                'translate3d(0,' + (n * 100).toFixed(3) + '%,0)';
-
-            s.el.style.opacity =
-                (1 - Math.pow(a, 1.6)).toFixed(3);
-
-            s.inner.style.transform =
-                'translate3d(0,' + (-n * 10).toFixed(3) + '%,0)';
+            s.el.style.transform = 'translate3d(0,' + (n * 100).toFixed(3) + '%,0)';
+            s.el.style.opacity = (1 - Math.pow(a, 1.6)).toFixed(3);
+            s.inner.style.transform = 'translate3d(0,' + (-n * 10).toFixed(3) + '%,0)';
         });
     }
 
