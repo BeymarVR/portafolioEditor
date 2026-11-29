@@ -1,0 +1,452 @@
+/* ==========================================================================
+   SERVICIOS Y PAQUETES + PAQUETES GTA VI
+   ========================================================================== */
+.sv,
+.gt {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(40 * var(--u));
+    padding: calc(80 * var(--u)) 40px calc(60 * var(--u)) var(--padL);
+}
+
+/* ---------- SERVICIOS ---------- */
+.sv-grid {
+    width: 100%;
+    max-width: calc(1060 * var(--u));
+    min-width: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(22 * var(--u));
+    align-items: stretch;
+}
+
+.sv-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 24px 24px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 24px 46px rgba(0, 0, 0, .35);
+    transition: transform .6s var(--ease), border-color .3s;
+}
+
+.sv-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, .35);
+}
+
+.sv-card.feat {
+    background: linear-gradient(180deg, rgba(62, 200, 228, .14), rgba(255, 255, 255, .05));
+    border-color: rgba(62, 200, 228, .6);
+    box-shadow: 0 24px 60px rgba(62, 200, 228, .18);
+}
+
+.sv-badge {
+    position: absolute;
+    top: -13px;
+    right: 22px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--accent);
+    color: #04121a;
+}
+
+.sv-name {
+    font-size: clamp(1.3rem, calc(30 * var(--u)), 1.9rem);
+    line-height: 1.1;
+}
+
+.sv-blurb {
+    font-size: max(13px, calc(15 * var(--u)));
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.sv-parts {
+    display: grid;
+    gap: 12px;
+    flex: 1;
+}
+
+.sv-part {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.sv-part h4 {
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.sv-list {
+    display: grid;
+    gap: 8px;
+}
+
+.sv-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: max(13px, calc(14 * var(--u)));
+    line-height: 1.4;
+}
+
+.sv-list svg {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    color: #34d399;
+}
+
+.sv-custom {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    gap: 10px;
+    text-align: center;
+    padding: 10px 6px;
+    color: var(--muted);
+    font-size: max(14px, calc(15 * var(--u)));
+    line-height: 1.6;
+}
+
+.sv-custom svg {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    color: var(--accent);
+}
+
+.sv-cta {
+    width: 100%;
+    height: 54px;
+    padding: 0 20px;
+    font-size: 15px;
+}
+
+@media (max-width: 1100px) {
+    .sv-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        gap: 28px;
+    }
+}
+
+/* ---------- GTA VI ---------- */
+.gt {
+    --g-cobalt: #1b2cc1;
+    --g-violet: #6d28d9;
+    --g-magenta: #d62bb4;
+    --g-pink: #ff3c78;
+    --g-coral: #ff6b35;
+    --g-sun: #ffc247;
+    --g-teal: #00ced1;
+    --g-night: #12062b;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-bottom: calc(150 * var(--u));
+    background:
+        linear-gradient(180deg, rgba(8, 10, 70, .35) 0%, rgba(90, 20, 130, .15) 50%, rgba(255, 60, 120, .08) 100%),
+        url('assets/gtavi-bg.jpg') center / cover no-repeat,
+        linear-gradient(180deg, #0a1170 0%, var(--g-violet) 28%, var(--g-magenta) 52%, var(--g-pink) 70%, var(--g-coral) 86%, var(--g-sun) 100%);
+}
+
+.gt-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.gt-sun {
+    position: absolute;
+    left: 50%;
+    bottom: 70px;
+    width: min(520px, 80vw);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--g-sun) 0%, var(--g-coral) 45%, var(--g-pink) 100%);
+    box-shadow: 0 0 120px 40px rgba(255, 107, 53, .45);
+    opacity: .8;
+}
+
+.gt-sky {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(90px, 14vw, 180px);
+}
+
+.gt-palm {
+    position: absolute;
+    bottom: -6px;
+    height: clamp(220px, 40vw, 460px);
+    width: auto;
+}
+
+.gt-palm.l {
+    left: -2%;
+}
+
+.gt-palm.r {
+    right: -2%;
+    transform: scaleX(-1);
+}
+
+.gt-head {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+
+.gt-kicker {
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: max(12px, calc(13 * var(--u)));
+    background: rgba(18, 6, 43, .55);
+    border: 1px solid rgba(255, 255, 255, .25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.gt-title {
+    font-family: 'Bowlby One', Figtree, sans-serif;
+    font-weight: 400;
+    line-height: .95;
+    filter: drop-shadow(0 5px 0 rgba(18, 6, 43, .75)) drop-shadow(0 0 30px rgba(255, 60, 120, .5));
+}
+
+.gt-top {
+    display: block;
+    font-size: clamp(1.3rem, calc(40 * var(--u)), 2.4rem);
+}
+
+.gt-vi {
+    display: block;
+    margin-top: 6px;
+}
+
+.gt-vi img {
+    margin: 0 auto;
+    width: min(300px, 60vw);
+    height: auto;
+}
+
+.gt-vi .txt {
+    font-size: clamp(3.6rem, calc(120 * var(--u)), 7.5rem);
+    background: linear-gradient(180deg, #5aa2ff 0%, #b04bff 28%, var(--g-pink) 55%, var(--g-coral) 80%, var(--g-sun) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, .85);
+}
+
+.gt-sub {
+    max-width: 34em;
+    font-size: max(14px, calc(17 * var(--u)));
+    text-shadow: 0 2px 12px rgba(18, 6, 43, .8);
+}
+
+.gt-grid {
+    width: 100%;
+    max-width: calc(900 * var(--u));
+    min-width: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(30 * var(--u));
+    align-items: stretch;
+}
+
+.gt-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px 24px;
+    border-radius: 22px;
+    background: linear-gradient(165deg, rgba(27, 10, 70, .9), rgba(18, 6, 43, .94));
+    box-shadow: 0 25px 50px rgba(18, 6, 43, .55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    isolation: isolate;
+}
+
+/* borde degradado */
+.gt-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 24px;
+    background: linear-gradient(160deg, var(--g-teal), var(--g-pink) 55%, var(--g-coral));
+}
+
+.gt-card.pro::before {
+    background: linear-gradient(160deg, var(--g-sun), var(--g-coral) 40%, var(--g-pink) 75%, var(--g-magenta));
+}
+
+.gt-card.pro {
+    box-shadow: 0 25px 60px rgba(255, 60, 120, .45);
+}
+
+.gt-tier {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--g-teal);
+    margin-bottom: 4px;
+}
+
+.gt-card.pro .gt-tier {
+    color: var(--g-sun);
+}
+
+.gt-name {
+    font-family: 'Bowlby One', Figtree, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.4rem, calc(32 * var(--u)), 2rem);
+    line-height: 1.05;
+    margin-bottom: 16px;
+}
+
+.gt-inc {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.gt-feats {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.gt-feats li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: max(14px, calc(15 * var(--u)));
+    color: #f1e9ff;
+}
+
+.gt-feats svg {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 50%;
+    color: var(--g-night);
+    background: linear-gradient(135deg, var(--g-teal), #7cf5ff);
+}
+
+.gt-card.pro .gt-feats svg {
+    background: linear-gradient(135deg, var(--g-sun), var(--g-coral));
+}
+
+.gt-vol {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+}
+
+.gt-vol div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.25;
+    color: #e9dcff;
+}
+
+.gt-vol strong {
+    font-family: 'Bowlby One', Figtree, sans-serif;
+    font-weight: 400;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--g-sun);
+}
+
+.gt-vol .plus {
+    font-family: 'Bowlby One', Figtree, sans-serif;
+    font-size: 1.4rem;
+    color: var(--g-teal);
+}
+
+.gt-week {
+    text-align: center;
+    margin: 8px 0 14px;
+    font-size: 13px;
+    color: #cdb8f5;
+}
+
+.gt-price {
+    text-align: center;
+    margin-bottom: 18px;
+    font-family: 'Bowlby One', Figtree, sans-serif;
+    font-size: clamp(2.8rem, calc(64 * var(--u)), 4rem);
+    line-height: 1;
+    text-shadow: 0 4px 0 var(--g-pink), 0 0 28px rgba(255, 60, 120, .6);
+}
+
+.gt-btn {
+    display: block;
+    text-align: center;
+    padding: 15px 18px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--g-violet), var(--g-magenta));
+    box-shadow: 0 8px 22px rgba(214, 43, 180, .45);
+    transition: transform .4s var(--ease), box-shadow .3s;
+}
+
+.gt-card.pro .gt-btn {
+    background: linear-gradient(135deg, var(--g-pink), var(--g-coral));
+    box-shadow: 0 8px 26px rgba(255, 60, 120, .55);
+}
+
+.gt-btn:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 860px) {
+    .gt {
+        padding: 84px 16px 120px;
+    }
+
+    .sv {
+        padding: 84px 16px 50px;
+    }
+
+    .gt-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        gap: 26px;
+    }
+}
